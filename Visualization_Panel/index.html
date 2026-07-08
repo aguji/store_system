@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据仪表盘 - 小米门店数据管理</title>
+    <!-- 样式：基础样式 + Font Awesome 图标库 -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js 图表库 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- ====== 侧边栏（动态加载） ====== -->
+    <div id="sidebar-container"></div>
+
+    <!-- ====== 主内容区域 ====== -->
+    <div id="main-content">
+        <!-- 顶部工具栏 -->
+        <header class="top-bar">
+            <h2><i class="fas fa-chart-pie"></i> 数据仪表盘</h2>
+            <div class="top-bar-right">
+                <span id="data-freshness" style="font-size:13px;color:#666;margin-right:12px;"></span>
+                <input type="month" id="summary-month" title="选择月份">
+            </div>
+        </header>
+
+        <div class="content">
+            <!-- ====== 第一行：核心指标概览 ====== -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <i class="fas fa-store" style="color:#FF6F00;font-size:24px;"></i>
+                    <span class="stat-value" id="card-stores">0</span>
+                    <span class="stat-label">活跃门店数</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line" style="color:#4CAF50;font-size:24px;"></i>
+                    <span class="stat-value" id="card-gmv">¥0</span>
+                    <span class="stat-label">销售表 GMV</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-receipt" style="color:#2196F3;font-size:24px;"></i>
+                    <span class="stat-value" id="card-orders">0</span>
+                    <span class="stat-label">订单行数</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-yen-sign" style="color:#9C27B0;font-size:24px;"></i>
+                    <span class="stat-value" id="card-total">¥0</span>
+                    <span class="stat-label">订单支付总额</span>
+                </div>
+            </div>
+
+            <!-- ====== 第二行：辅助指标 ====== -->
+            <div class="stats-row stats-row-secondary">
+                <div class="stat-card">
+                    <span class="stat-value" id="card-delivered">0</span>
+                    <span class="stat-label">已妥投订单行</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="card-refund">¥0</span>
+                    <span class="stat-label">退款/售后金额</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="card-sku">0</span>
+                    <span class="stat-label">商品 SKU 数</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="card-salespeople">0</span>
+                    <span class="stat-label">销售人员数</span>
+                </div>
+            </div>
+
+            <div class="stats-row stats-row-secondary">
+                <div class="stat-card">
+                    <span class="stat-value" id="business-non-mobile-gmv">¥0</span>
+                    <span class="stat-label">非手机 GMV</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="business-non-mobile-ratio">0%</span>
+                    <span class="stat-label">非手机占比</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="business-large-appliance-gmv">¥0</span>
+                    <span class="stat-label">大家电 GMV</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="business-refund-ratio">0%</span>
+                    <span class="stat-label">退款率</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="fas fa-triangle-exclamation"></i> 经营风险提示</div>
+                <div id="business-warning" style="display:none;color:#856404;background:#fff3cd;border:1px solid #ffeeba;border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:13px;"></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>级别</th><th>对象</th><th>指标</th><th>提示</th></tr></thead>
+                        <tbody id="business-alert-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ====== 图表行 1：月趋势 + 门店排名 ====== -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-chart-line"></i> 月度 GMV 趋势</div>
+                    <div class="chart-container"><canvas id="category-chart"></canvas></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-trophy"></i> 门店 GMV 排名 TOP15</div>
+                    <div class="chart-container"><canvas id="ranking-chart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- ====== 图表行 2：一级分类 + 订单来源 ====== -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-layer-group"></i> 一级分类销售额</div>
+                    <div class="chart-container"><canvas id="order-category-chart"></canvas></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-share-nodes"></i> 订单来源销售额</div>
+                    <div class="chart-container"><canvas id="source-chart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- ====== 图表行 3：订单状态 + 履约方式 ====== -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-clipboard-check"></i> 订单状态金额分布</div>
+                    <div class="chart-container"><canvas id="status-chart"></canvas></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-truck"></i> 履约方式订单量</div>
+                    <div class="chart-container"><canvas id="delivery-chart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- ====== 图表行 4：销售员排名 + 支付方式 ====== -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-user-tie"></i> 销售员销售额 TOP10</div>
+                    <div class="chart-container"><canvas id="salesperson-chart"></canvas></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-money-check"></i> 支付方式订单量</div>
+                    <div class="chart-container"><canvas id="payment-chart"></canvas></div>
+                </div>
+            </div>
+
+            <!-- ====== 表格行：商品排行 + 风险订单 ====== -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-box"></i> 商品销售额 TOP10</div>
+                    <div class="table-wrap"><table><thead><tr><th>商品</th><th>数量</th><th>销售额</th></tr></thead><tbody id="product-top-body"></tbody></table></div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-triangle-exclamation"></i> 退款/未完成订单</div>
+                    <div class="table-wrap"><table><thead><tr><th>状态</th><th>订单行</th><th>金额</th></tr></thead><tbody id="risk-body"></tbody></table></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== 全局通知组件 ====== -->
+    <div id="notification" class="hidden"><span id="notification-message"></span></div>
+
+    <!-- JS 依赖加载顺序：应用状态 → API → 工具函数 → 仪表盘逻辑 -->
+    <script src="js/app-state.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

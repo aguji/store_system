@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单明细 - 小米门店数据管理</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="sidebar-container"></div>
+
+    <div id="main-content">
+        <header class="top-bar">
+            <h2><i class="fas fa-list-alt"></i> 订单明细</h2>
+            <div class="top-bar-right">
+                <button class="btn btn-secondary btn-small" id="order-export-btn"><i class="fas fa-download"></i> 导出 CSV</button>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="card">
+                <div class="search-bar">
+                    <input type="text" id="order-search-input" placeholder="搜索订单号 / SKU / 商品名 / 门店 / 员工">
+                    <select id="filter-transaction-type">
+                        <option value="SALE">销售</option>
+                        <option value="REFUND">退款</option>
+                        <option value="ALL">全部</option>
+                    </select>
+                    <select id="filter-store"><option value="">全部门店</option></select>
+                    <select id="filter-employee"><option value="">全部员工</option></select>
+                    <select id="filter-category"><option value="">全部分类</option></select>
+                    <select id="filter-status"><option value="">全部状态</option></select>
+                    <input type="month" id="filter-month" title="选择月份">
+                    <button class="btn btn-primary" id="order-search-btn"><i class="fas fa-search"></i> 搜索</button>
+                </div>
+            </div>
+
+            <div class="card" style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>类型</th>
+                            <th>门店</th>
+                            <th>订单号</th>
+                            <th>商品名称</th>
+                            <th>分类</th>
+                            <th>数量</th>
+                            <th>金额</th>
+                            <th>状态</th>
+                            <th>员工</th>
+                            <th>时间</th>
+                            <th>追溯</th>
+                        </tr>
+                    </thead>
+                    <tbody id="order-table-body"></tbody>
+                </table>
+                <div class="pagination" id="order-pagination"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="order-detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-info-circle"></i> 订单详情与追溯</h3>
+                <button class="modal-close" onclick="closeOrderDetail()">&times;</button>
+            </div>
+            <div class="modal-body" id="order-detail-body"></div>
+        </div>
+    </div>
+
+    <div id="notification" class="hidden"><span id="notification-message"></span></div>
+
+    <script src="../js/app-state.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>员工分析 - 小米门店数据管理</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div id="sidebar-container"></div>
+
+    <div id="main-content">
+        <header class="top-bar">
+            <h2><i class="fas fa-user-tie"></i> 员工分析</h2>
+            <div class="top-bar-right">
+                <span id="exclusion-note" style="font-size:13px;color:#666;margin-right:12px;"></span>
+                <input type="month" id="employee-month" title="选择月份">
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-ranking-star"></i> 员工净 GMV 排名</div>
+                <div class="chart-container"><canvas id="employee-rank-chart"></canvas></div>
+            </div>
+
+            <div class="card" style="overflow-x:auto;">
+                <div class="card-header"><i class="fas fa-table"></i> 员工经营明细表</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>排名</th>
+                            <th>员工</th>
+                            <th>归属门店</th>
+                            <th>销售流水</th>
+                            <th>退款</th>
+                            <th>净GMV</th>
+                            <th>订单数</th>
+                            <th>客单价</th>
+                            <th>大家电GMV</th>
+                            <th>生态链GMV</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employee-rank-body"></tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chart-line"></i> 员工月度趋势</div>
+                <div class="search-bar">
+                    <select id="employee-select"><option value="">全部员工汇总</option></select>
+                </div>
+                <div class="chart-container"><canvas id="employee-trend-chart"></canvas></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="fas fa-layer-group"></i> 员工品类结构</div>
+                <div class="chart-container"><canvas id="employee-category-chart"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="hidden"><span id="notification-message"></span></div>
+
+    <script src="../js/app-state.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/employees.js"></script>
+</body>
+</html>

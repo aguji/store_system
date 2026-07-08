@@ -1,0 +1,52 @@
+﻿# Private configuration
+.env
+*.env
+!*.env.example
+
+# Private source data: keep folders and README, ignore real business files
+data_new/*
+!data_new/.gitkeep
+!data_new/README.md
+!data_new/说明标注.md
+data_old/*
+!data_old/.gitkeep
+!data_old/README.md
+!data_old/说明标注.md
+**/data_new/*
+!**/data_new/.gitkeep
+!**/data_new/README.md
+!**/data_new/说明标注.md
+**/data_old/*
+!**/data_old/.gitkeep
+!**/data_old/README.md
+!**/data_old/说明标注.md
+*.xlsx
+*.xls
+*.csv
+
+# Databases and generated exports
+*.db
+*.sqlite
+*.sqlite3
+outputs/*
+!outputs/.gitkeep
+!outputs/README.md
+!outputs/说明标注.md
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Local IDE / browser test cache
+.vscode/
+.playwright-cli/
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+
+# Local assistant metadata
+.agents/
+

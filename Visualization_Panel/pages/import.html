@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据导入 - 小米门店数据管理</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 覆盖导入确认弹窗 */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5); z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .modal-dialog {
+            background: var(--bg-primary, #fff);
+            border-radius: 12px; padding: 24px; width: 440px; max-width: 90vw;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        .modal-header {
+            font-size: 18px; font-weight: 600; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .modal-body { font-size: 14px; line-height: 1.6; color: var(--text-primary, #333); }
+        .modal-footer { margin-top: 20px; display: flex; gap: 12px; justify-content: flex-end; }
+        .btn-danger {
+            background: #f44336; color: #fff; border: none;
+            padding: 8px 20px; border-radius: 6px; cursor: pointer;
+            font-size: 14px; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-danger:hover { background: #d32f2f; }
+        .btn-secondary {
+            background: var(--bg-tertiary, #e0e0e0); color: var(--text-primary, #333);
+            border: none; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px;
+        }
+        .btn-secondary:hover { background: var(--bg-hover, #ccc); }
+    </style>
+</head>
+<body>
+    <!-- ====== 侧边栏（动态加载） ====== -->
+    <div id="sidebar-container"></div>
+
+    <!-- ====== 主内容区域 ====== -->
+    <div id="main-content">
+        <header class="top-bar">
+            <h2><i class="fas fa-upload"></i> 数据导入</h2>
+        </header>
+
+        <div class="content">
+            <!-- 导入说明 -->
+            <p style="margin-bottom:20px;color:var(--text-secondary);">
+                <i class="fas fa-info-circle"></i>
+                新版系统以零售通订单明细 Excel 为准，系统会自动解析销售与退货明细并写入数据库。
+                支持 .xlsx 格式，文件名请使用 YYYY-MM.xlsx。
+            </p>
+
+            <!-- ====== 导入卡片：左右双栏布局 ====== -->
+            <div class="import-section">
+                <!-- 左栏：月度销售表导入（新版已停用，仅保留说明） -->
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-file-excel"></i> 月度销售表</div>
+                    <div class="import-row">
+                        <input type="file" id="file-sales" accept=".xlsx" disabled>
+                        <button class="btn btn-secondary" id="btn-import-sales" disabled><i class="fas fa-ban"></i> 已停用</button>
+                    </div>
+                    <div class="progress-bar" style="display:none;" id="sales-progress-wrap"><div class="progress-bar-fill" id="sales-progress-bar"></div></div>
+                    <p style="margin-top:8px;font-size:12px;color:var(--text-secondary);" id="sales-progress-text">
+                        已整理的月度销售表只作为参考模板，不再作为入库来源。请使用右侧“导入零售通订单明细”。
+                    </p>
+                    <p id="sales-status" style="margin-top:4px;font-size:13px;color:var(--text-secondary);">入库来源：原始订单/退货明细</p>
+                </div>
+
+                <!-- 右栏：订单明细表导入 -->
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-file-excel"></i> 导入零售通订单明细</div>
+                    <div class="import-row">
+                        <input type="file" id="file-orders" accept=".xlsx">
+                        <button class="btn btn-primary" id="btn-import-orders"><i class="fas fa-upload"></i> 开始导入</button>
+                    </div>
+                    <p style="margin-top:8px;font-size:12px;color:var(--text-secondary);">
+                        文件名必须为 YYYY-MM.xlsx，例如 2026-03.xlsx；月份需与 Excel 内容一致。
+                    </p>
+                    <div class="progress-bar" style="display:none;" id="orders-progress-wrap"><div class="progress-bar-fill" id="orders-progress-bar"></div></div>
+                    <p style="margin-top:8px;font-size:12px;color:var(--text-secondary);" id="orders-progress-text"></p>
+                    <p id="orders-status" style="margin-top:4px;font-size:13px;"></p>
+                </div>
+            </div>
+
+            <!-- ====== Excel 结构说明 ====== -->
+            <div class="card" style="margin-top:24px;">
+                <div class="card-header"><i class="fas fa-question-circle"></i> Excel 数据结构要求</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+                    <!-- 月度销售表列说明 -->
+                    <div>
+                        <strong>月度销售表列结构：</strong>
+                        <ul style="font-size:13px;color:var(--text-secondary);margin-top:8px;">
+                            <li>A：门店编码</li><li>B：门店名称</li>
+                            <li>C-E：GMV 目标 / 达成 / 达成率</li>
+                            <li>F-H：生态链 目标 / 达成 / 达成率</li>
+                            <li>I-K：PC/平板/可穿戴 目标 / 达成 / 达成率</li>
+                            <li>L-N：大家电 目标 / 达成 / 达成率</li>
+                            <li>O-Q：空调备货 目标 / 达成 / 达成率</li>
+                            <li>R-T：清样 目标 / 达成 / 达成率</li>
+                        </ul>
+                    </div>
+                    <!-- 订单明细表列说明 -->
+                    <div>
+                        <strong>订单明细表列结构：</strong>
+                        <ul style="font-size:13px;color:var(--text-secondary);margin-top:8px;">
+                            <li>A：合作商名称</li><li>C：门店编码</li>
+                            <li>E：SA 大单号</li><li>M：订单类型</li>
+                            <li>O：订单来源</li><li>P：支付方式</li>
+                            <li>R：销售员姓名</li><li>T-W：分类 / SKU / 商品名称</li>
+                            <li>Y-Z：单价 / 数量</li><li>AC：支付总额</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知组件 -->
+    <div id="notification" class="hidden"><span id="notification-message"></span></div>
+
+    <!-- 覆盖导入确认弹窗 -->
+    <div id="replace-modal" class="modal-overlay" style="display:none;">
+        <div class="modal-dialog">
+            <div class="modal-header"><i class="fas fa-exclamation-triangle" style="color:#ff9800;"></i> 确认覆盖导入</div>
+            <div class="modal-body">
+                <p id="replace-modal-message"></p>
+                <p style="font-size:13px;color:var(--text-secondary);margin-top:8px;">
+                    覆盖后将删除该月份的旧数据并重新导入，此操作不可撤销。
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btn-replace-cancel">取消</button>
+                <button class="btn btn-danger" id="btn-replace-confirm"><i class="fas fa-upload"></i> 覆盖导入</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script src="../js/app-state.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/import.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>门店分析 - 小米门店数据管理</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div id="sidebar-container"></div>
+
+    <div id="main-content">
+        <header class="top-bar">
+            <h2><i class="fas fa-store-alt"></i> 门店分析</h2>
+            <div class="top-bar-right">
+                <input type="month" id="compare-month" title="选择月份">
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chart-bar"></i> 门店 GMV 排名</div>
+                <div class="chart-container"><canvas id="store-compare-chart"></canvas></div>
+            </div>
+
+            <div class="card" style="overflow-x:auto;">
+                <div class="card-header"><i class="fas fa-table"></i> 门店排名明细表</div>
+                <table>
+                    <thead id="compare-table-head">
+                        <tr>
+                            <th>排名</th>
+                            <th>门店</th>
+                            <th>销售流水</th>
+                            <th>退款</th>
+                            <th>净GMV</th>
+                            <th>订单数</th>
+                        </tr>
+                    </thead>
+                    <tbody id="compare-table-body"></tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chart-line"></i> 月度趋势</div>
+                <div class="search-bar">
+                    <select id="trend-store"><option value="">全部门店汇总</option></select>
+                </div>
+                <div class="chart-container"><canvas id="trend-chart"></canvas></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="fas fa-layer-group"></i> 门店品类结构</div>
+                <div class="chart-container"><canvas id="category-mix-chart"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="hidden"><span id="notification-message"></span></div>
+
+    <script src="../js/app-state.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/stores.js"></script>
+</body>
+</html>
