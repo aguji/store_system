@@ -17,7 +17,16 @@ SELECT
         THEN 0
         ELSE COALESCE(SUM(v.amount), 0) / COUNT(DISTINCT CASE WHEN v.transaction_type = 'SALES' THEN COALESCE(NULLIF(v.sa_order_no, ''), CAST(v.source_line_id AS CHAR)) END)
     END AS avg_order_value,
-    COALESCE(SUM(CASE WHEN v.transaction_type = 'SALES' AND p.is_large_appliance = 1 THEN v.amount ELSE 0 END), 0) AS large_appliance_gmv,
+    COALESCE(SUM(CASE
+        WHEN v.transaction_type = 'SALES'
+            AND (
+                COALESCE(p.is_large_appliance, 0) = 1
+                OR p.category_l1 IN ('白电', '电视')
+                OR p.category_l2 IN ('空调', '冰箱', '洗衣机')
+            )
+        THEN v.amount
+        ELSE 0
+    END), 0) AS large_appliance_gmv,
     COALESCE(SUM(CASE WHEN v.transaction_type = 'SALES' AND p.business_group = '生态链' THEN v.amount ELSE 0 END), 0) AS ecosystem_gmv
 FROM vw_transaction_ledger v
 LEFT JOIN dim_employee e ON e.employee_id = v.employee_id

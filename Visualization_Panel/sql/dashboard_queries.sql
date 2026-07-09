@@ -9,6 +9,7 @@ SELECT
     END) AS order_count,
     COUNT(DISTINCT store_id) AS store_count,
     COUNT(DISTINCT employee_id) AS employee_count,
+    COUNT(DISTINCT CASE WHEN transaction_type = 'SALES' THEN product_id END) AS sku_count,
     COUNT(CASE WHEN transaction_type = 'SALES' THEN 1 END) AS sales_line_count,
     COUNT(CASE WHEN transaction_type = 'RETURN' THEN 1 END) AS return_line_count,
     COALESCE(%(month)s, MAX(transaction_month)) AS data_month,

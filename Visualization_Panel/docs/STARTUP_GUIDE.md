@@ -11,9 +11,12 @@ copy .env.example .env
 编辑 `.env`，重点确认：
 
 ```env
-MYSQL_PASSWORD=你的MySQL密码
+MYSQL_PASSWORD=请填写本机MySQL密码
 MYSQL_DATABASE=xiaomi_store
 ```
+
+数据库名可以自定义，但 `.env`、建库和建表命令必须一致，且目标库必须包含
+新版 `fact_*`、`dim_*` 表和 `vw_transaction_ledger` 视图。
 
 ## 2. 初始化数据库
 
@@ -41,8 +44,10 @@ python .\api_v2_app.py
 访问：
 
 ```text
-http://127.0.0.1:5001/index.html
+http://127.0.0.1:5001
 ```
+
+不要直接双击 HTML 文件，必须通过已启动的 Flask 服务访问。
 
 ## 4. 导入数据
 
@@ -88,7 +93,7 @@ python .\tools\excel_accuracy_check.py ..\data_new
 
 | 错误 | 处理 |
 | --- | --- |
-| 数据库不存在 | 检查 `.env` 的 `MYSQL_DATABASE=xiaomi_store` |
+| 数据库不存在或表结构不对 | 检查 `.env` 数据库名，并确认已执行新版建表 SQL |
 | 账号或密码错误 | 检查 `.env` 的 `MYSQL_USER` / `MYSQL_PASSWORD` |
 | 页面无数据 | 先建表并导入 Excel |
 | 文件名错误 | 改成 `YYYY-MM.xlsx` |

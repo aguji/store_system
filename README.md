@@ -40,10 +40,14 @@ copy .env.example .env
 MYSQL_HOST=127.0.0.1
 MYSQL_PORT=3306
 MYSQL_USER=root
-MYSQL_PASSWORD=你的MySQL密码
+MYSQL_PASSWORD=请填写本机MySQL密码
 MYSQL_DATABASE=xiaomi_store
 MYSQL_CHARSET=utf8mb4
 ```
+
+数据库名可以自定义，但配置、建库和建表命令必须保持一致，并且必须执行
+`sql/001_schema_v1.sql` 创建新版事实表、维度表和查询视图。只有旧版
+`tb_order` 等表的数据库不能直接运行新版页面。
 
 创建数据库并建表：
 
@@ -67,8 +71,10 @@ python .\api_v2_app.py
 打开：
 
 ```text
-http://127.0.0.1:5001/index.html
+http://127.0.0.1:5001
 ```
+
+不要直接双击 HTML 文件，页面需要通过正在运行的 Flask 服务访问。
 
 完整教程见：
 
@@ -125,4 +131,3 @@ outputs/
 ```
 
 这些规则已经写入 `.gitignore`。
-

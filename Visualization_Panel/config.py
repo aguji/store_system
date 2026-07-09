@@ -18,7 +18,7 @@ DB_CONFIG = {
     "port": _env_int("MYSQL_PORT", 3306),
     "user": os.getenv("MYSQL_USER", "root"),
     "password": os.getenv("MYSQL_PASSWORD", ""),
-    "database": os.getenv("MYSQL_DATABASE", "xiaomi"),
+    "database": os.getenv("MYSQL_DATABASE", "xiaomi_store"),
     "charset": os.getenv("MYSQL_CHARSET", "utf8mb4"),
     "connect_timeout": _env_int("MYSQL_CONNECT_TIMEOUT", 10),
 }

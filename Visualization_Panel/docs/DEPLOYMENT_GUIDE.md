@@ -25,10 +25,13 @@ pip install -r requirements.txt
 MYSQL_HOST=127.0.0.1
 MYSQL_PORT=3306
 MYSQL_USER=root
-MYSQL_PASSWORD=你的密码
+MYSQL_PASSWORD=请填写本机MySQL密码
 MYSQL_DATABASE=xiaomi_store
 MYSQL_CHARSET=utf8mb4
 ```
+
+数据库名可以自定义，但 `.env`、建库和建表命令必须保持一致，且目标库必须
+安装新版事实表、维度表和查询视图。
 
 ## 初始化数据库
 
@@ -83,13 +86,13 @@ python .\api_v2_app.py
 http://127.0.0.1:5001
 ```
 
-说明：`server.py` 是旧版入口，端口为 `5000`，当前正式版本不再以它作为主线启动方式。
+说明：正式入口是 `api_v2_app.py`，服务端口为 `5001`。
 
 ## 访问页面
 
 | 页面 | 地址 |
 | --- | --- |
-| 首页经营总览 | `http://127.0.0.1:5001/index.html` |
+| 首页经营总览 | `http://127.0.0.1:5001` |
 | 门店经营分析 | `http://127.0.0.1:5001/pages/stores.html` |
 | 员工经营分析 | `http://127.0.0.1:5001/pages/employees.html` |
 | 订单查询追溯 | `http://127.0.0.1:5001/pages/orders.html` |
@@ -98,5 +101,5 @@ http://127.0.0.1:5001
 
 - 当前阶段以本地运行和答辩演示为主，不建议临时加入 Docker、云部署、权限系统或自动调度。
 - 如果 MySQL 未启动，页面会显示接口加载失败，不会影响前端静态文件本身。
-- `server.py`、旧 SQLite 和旧页面逻辑仅作为历史备份，新版主线以 `api_v2_app.py` 和 API v2 为准。
+- 当前主线以 `api_v2_app.py`、MySQL 和 API v2 为准。
 

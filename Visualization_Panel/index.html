@@ -36,7 +36,7 @@
                 <div class="stat-card">
                     <i class="fas fa-chart-line" style="color:#4CAF50;font-size:24px;"></i>
                     <span class="stat-value" id="card-gmv">¥0</span>
-                    <span class="stat-label">销售表 GMV</span>
+                    <span class="stat-label">销售流水</span>
                 </div>
                 <div class="stat-card">
                     <i class="fas fa-receipt" style="color:#2196F3;font-size:24px;"></i>
@@ -46,7 +46,7 @@
                 <div class="stat-card">
                     <i class="fas fa-yen-sign" style="color:#9C27B0;font-size:24px;"></i>
                     <span class="stat-value" id="card-total">¥0</span>
-                    <span class="stat-label">订单支付总额</span>
+                    <span class="stat-label">净 GMV</span>
                 </div>
             </div>
 
@@ -54,7 +54,7 @@
             <div class="stats-row stats-row-secondary">
                 <div class="stat-card">
                     <span class="stat-value" id="card-delivered">0</span>
-                    <span class="stat-label">已妥投订单行</span>
+                    <span class="stat-label">销售明细行</span>
                 </div>
                 <div class="stat-card">
                     <span class="stat-value" id="card-refund">¥0</span>
@@ -112,53 +112,6 @@
                 </div>
             </div>
 
-            <!-- ====== 图表行 2：一级分类 + 订单来源 ====== -->
-            <div class="dashboard-grid">
-                <div class="card">
-                    <div class="card-header"><i class="fas fa-layer-group"></i> 一级分类销售额</div>
-                    <div class="chart-container"><canvas id="order-category-chart"></canvas></div>
-                </div>
-                <div class="card">
-                    <div class="card-header"><i class="fas fa-share-nodes"></i> 订单来源销售额</div>
-                    <div class="chart-container"><canvas id="source-chart"></canvas></div>
-                </div>
-            </div>
-
-            <!-- ====== 图表行 3：订单状态 + 履约方式 ====== -->
-            <div class="dashboard-grid">
-                <div class="card">
-                    <div class="card-header"><i class="fas fa-clipboard-check"></i> 订单状态金额分布</div>
-                    <div class="chart-container"><canvas id="status-chart"></canvas></div>
-                </div>
-                <div class="card">
-                    <div class="card-header"><i class="fas fa-truck"></i> 履约方式订单量</div>
-                    <div class="chart-container"><canvas id="delivery-chart"></canvas></div>
-                </div>
-            </div>
-
-            <!-- ====== 图表行 4：销售员排名 + 支付方式 ====== -->
-            <div class="dashboard-grid">
-                <div class="card">
-                    <div class="card-header"><i class="fas fa-user-tie"></i> 销售员销售额 TOP10</div>
-                    <div class="chart-container"><canvas id="salesperson-chart"></canvas></div>
-                </div>
-                <div class="card">
-                    <div class="card-header"><i class="fas fa-money-check"></i> 支付方式订单量</div>
-                    <div class="chart-container"><canvas id="payment-chart"></canvas></div>
-                </div>
-            </div>
-
-            <!-- ====== 表格行：商品排行 + 风险订单 ====== -->
-            <div class="dashboard-grid">
-                <div class="card">
-                    <div class="card-header"><i class="fas fa-box"></i> 商品销售额 TOP10</div>
-                    <div class="table-wrap"><table><thead><tr><th>商品</th><th>数量</th><th>销售额</th></tr></thead><tbody id="product-top-body"></tbody></table></div>
-                </div>
-                <div class="card">
-                    <div class="card-header"><i class="fas fa-triangle-exclamation"></i> 退款/未完成订单</div>
-                    <div class="table-wrap"><table><thead><tr><th>状态</th><th>订单行</th><th>金额</th></tr></thead><tbody id="risk-body"></tbody></table></div>
-                </div>
-            </div>
         </div>
     </div>
 

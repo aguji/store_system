@@ -57,14 +57,6 @@ async function loadDashboard() {
         renderBusinessAlerts(alertsResult.data || []);
         renderMonthlyTrendChart(dashboardMonthlyRows);
         renderRankingChart(rankingResult.data || []);
-        orderCategoryChart = renderEmptyChart(orderCategoryChart, 'order-category-chart', 'bar');
-        sourceChart = renderEmptyChart(sourceChart, 'source-chart', 'bar');
-        statusChart = renderEmptyChart(statusChart, 'status-chart', 'doughnut');
-        deliveryChart = renderEmptyChart(deliveryChart, 'delivery-chart', 'bar');
-        salespersonChart = renderEmptyChart(salespersonChart, 'salesperson-chart', 'bar');
-        paymentChart = renderEmptyChart(paymentChart, 'payment-chart', 'pie');
-        renderProductTopTable([]);
-        renderRiskTable([]);
     } catch (error) {
         showNotification(`首页数据加载失败：${error.message}`, 'error');
         renderDashboardError();
@@ -113,7 +105,7 @@ function renderSummaryCards(data) {
     setText('card-total', formatMoney(data.net_gmv));
     setText('card-delivered', data.sales_line_count || 0);
     setText('card-refund', formatMoney(data.refund_amount));
-    setText('card-sku', '--');
+    setText('card-sku', data.sku_count || 0);
     setText('card-salespeople', data.employee_count || 0);
     const latest = data.data_latest_time ? data.data_latest_time.slice(0, 10) : '';
     setText('data-freshness', latest ? `数据更新至：${latest}` : '');
